@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
 import { addons, services } from "@/lib/site";
 
@@ -7,25 +6,21 @@ export default function Services() {
   return (
     <section id="services" className="scroll-mt-24 py-24 md:py-32">
       <div className="wrap">
-        <Reveal>
-          <SectionHead
-            no="01"
-            label="Services"
-            title={
-              <>
-                Three ways to work{" "}
-                <em className="text-accent">together.</em>
-              </>
-            }
-            note="Fixed scope, fixed price — written down before we start. 50% to begin, 50% on launch."
-          />
-        </Reveal>
+        <SectionHead
+          no="01"
+          label="Services"
+          title={
+            <>
+              Three ways to work <em className="text-accent">together.</em>
+            </>
+          }
+          note="Fixed scope, fixed price — written down before we start. 50% to begin, 50% on launch."
+        />
 
         <div className="mt-14 grid gap-12 md:grid-cols-3 md:gap-0">
           {services.map((s, i) => (
-            <Reveal
+            <div
               key={s.no}
-              delay={i * 0.08}
               className={
                 i > 0
                   ? "border-t border-line pt-10 md:border-l md:border-t-0 md:border-line md:pl-8 md:pt-0"
@@ -69,7 +64,7 @@ export default function Services() {
                   Start with this <span aria-hidden>→</span>
                 </Link>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
 

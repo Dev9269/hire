@@ -113,7 +113,6 @@ export const stack = [
   "FastAPI",
   "PostgreSQL",
   "SQLite",
-  "Three.js",
   "Linux",
   "Docker",
   "Figma",

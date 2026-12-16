@@ -2,20 +2,50 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navLinks, site } from "@/lib/site";
 
 export default function SiteNav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [dark, setDark] = useState(false);
+  const raf = useRef(0);
   const pathname = usePathname();
 
+  // Tracks scroll position + which section sits under the header bar.
+  // Any element with [data-nav-theme="dark"|"light"] flips the nav palette
+  // when it crosses y = 40px (later elements win, so the reel's paper
+  // handoff sheet overrides its dark stage once it covers the top).
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
+    const compute = () => {
+      raf.current = 0;
+      setScrolled(window.scrollY > 16);
+      let isDark = false;
+      document
+        .querySelectorAll<HTMLElement>("[data-nav-theme]")
+        .forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.height > 2 && r.top <= 40 && r.bottom >= 40) {
+            isDark = el.dataset.navTheme === "dark";
+          }
+        });
+      setDark(isDark);
+    };
+    const onScroll = () => {
+      if (!raf.current) raf.current = requestAnimationFrame(compute);
+    };
+    compute();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    // Dispatched by the ship reel's scrubbed timeline while it animates.
+    window.addEventListener("reel:frame", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("reel:frame", onScroll);
+      if (raf.current) cancelAnimationFrame(raf.current);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -28,14 +58,26 @@ export default function SiteNav() {
     setOpen(false);
   }, [pathname]);
 
+  const onDark = dark && !open;
+
+  const headerTone = open
+    ? "border-line bg-paper text-ink"
+    : onDark
+      ? scrolled
+        ? "border-paper/10 bg-ink/70 text-paper backdrop-blur-md"
+        : "border-transparent text-paper"
+      : scrolled
+        ? "border-line bg-paper/85 text-ink backdrop-blur-md"
+        : "border-transparent text-ink";
+
+  const linkTone = onDark
+    ? "text-paper/65 hover:text-paper"
+    : "text-muted hover:text-ink";
+
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled || open
-            ? "border-b border-line bg-paper/90 backdrop-blur-md"
-            : "border-b border-transparent"
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${headerTone}`}
       >
         <div className="wrap flex h-16 items-center justify-between md:h-[72px]">
           <Link
@@ -47,7 +89,11 @@ export default function SiteNav() {
             <span className="font-display text-[23px] leading-none tracking-tight">
               Jainam Maru
             </span>
-            <span className="h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150" />
+            <span
+              className={`h-1.5 w-1.5 rounded-full transition-transform duration-300 group-hover:scale-150 ${
+                onDark ? "bg-glow" : "bg-accent"
+              }`}
+            />
           </Link>
 
           <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
@@ -55,7 +101,7 @@ export default function SiteNav() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="label text-muted transition-colors hover:text-ink"
+                className={`label transition-colors ${linkTone}`}
               >
                 {l.label}
               </Link>
@@ -65,11 +111,17 @@ export default function SiteNav() {
           <div className="hidden items-center gap-5 md:flex">
             <span className="hidden items-center gap-2 lg:flex">
               <span className="dot-live h-1.5 w-1.5 rounded-full bg-green" />
-              <span className="label text-muted">Open for projects</span>
+              <span className={`label ${onDark ? "text-paper/65" : "text-muted"}`}>
+                Open for projects
+              </span>
             </span>
             <Link
               href="/#contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[13px] font-medium text-paper transition-colors hover:bg-accent"
+              className={`group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-medium transition-colors ${
+                onDark
+                  ? "bg-paper text-ink hover:bg-glow"
+                  : "bg-ink text-paper hover:bg-accent"
+              }`}
             >
               Start a project
               <span className="transition-transform group-hover:translate-x-0.5">
@@ -81,7 +133,7 @@ export default function SiteNav() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="label text-ink md:hidden"
+            className={`label md:hidden ${onDark ? "text-paper" : "text-ink"}`}
             aria-expanded={open}
             aria-label="Toggle menu"
           >

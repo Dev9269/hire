@@ -8,14 +8,14 @@
   --color-muted: #6c6356;
   --color-line: #d8d0c1;
   --color-line-2: #e8e1d4;
-  --color-accent: #c4471b;
+  --color-accent: #b83f16;
+  --color-glow: #f08a5d;
   --color-green: #2f5d45;
 }
 
 @theme inline {
   --font-display: var(--font-instrument-serif);
   --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains-mono);
 }
 
 @layer base {
@@ -24,6 +24,21 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Lenis (desktop smooth scroll) — hand scroll-behavior back to JS while active */
+  html.lenis {
+    scroll-behavior: auto !important;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
   }
 
   body {
@@ -77,10 +92,11 @@
 }
 
 .label {
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-size: 0.6875rem;
-  line-height: 1.5;
-  letter-spacing: 0.16em;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
@@ -122,59 +138,218 @@
   animation: dot-pulse 2.4s ease-out infinite;
 }
 
-/* tech marquee */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  animation: marquee 48s linear infinite;
-  will-change: transform;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
+/* ---------- the ship reel (pinned scroll scene) ---------- */
+
+.reel {
+  position: relative;
 }
 
-/* static orb shown while the canvas loads / when WebGL is off */
-.orb-fallback {
+/* static, readable acts are shown until the motion chunk takes over */
+.reel:not(.is-enhanced) .reel-cinema,
+.reel.is-enhanced .reel-static {
+  display: none;
+}
+
+/* avoid a flash of un-posed frames between class add and timeline build */
+.reel.is-enhanced:not(.is-ready) .reel-cinema > * {
+  visibility: hidden;
+}
+
+.reel-cinema {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.reel-stage {
   position: absolute;
   inset: 0;
-  margin: auto;
-  width: min(62%, 320px);
-  aspect-ratio: 1;
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle at 32% 28%,
-    #fffdf8 0%,
-    #e8e0d2 16%,
-    #b9ae9c 36%,
-    #6f6658 58%,
-    #2c261f 78%,
-    #15120d 100%
-  );
-  box-shadow:
-    inset -18px -24px 60px rgba(0, 0, 0, 0.35),
-    0 40px 80px -30px rgba(23, 20, 15, 0.35);
+  background:
+    radial-gradient(
+      75% 72% at 76% 46%,
+      rgba(184, 63, 22, 0.28) 0%,
+      rgba(184, 63, 22, 0) 62%
+    ),
+    radial-gradient(120% 110% at 12% 0%, #292218 0%, #17140f 58%);
 }
 
-/* scene fade-in once the canvas has mounted */
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+.reel-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 5.5rem;
+}
+@media (max-width: 899px) {
+  .reel-top {
+    padding-top: 4.9rem;
   }
 }
-.fade-in {
-  animation: fade-in 1.1s ease both;
+
+.reel-acts {
+  position: absolute;
+  inset: 0;
 }
+.reel-act {
+  position: absolute;
+  inset: 0;
+}
+
+.reel-act-grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-top: 7.75rem;
+  padding-bottom: 5.5rem;
+}
+
+.reel-copy {
+  position: relative;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.reel-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
+}
+
+.reel-persp {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1500px;
+  perspective-origin: 50% 45%;
+}
+
+.reel-frame {
+  width: min(100%, 620px);
+  border-radius: 12px;
+  border: 1px solid rgba(245, 241, 232, 0.16);
+  background: #0d0b08;
+  overflow: hidden;
+  box-shadow:
+    0 60px 130px -40px rgba(0, 0, 0, 0.9),
+    0 30px 50px -30px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(0, 0, 0, 0.5);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+.reel-frame[data-shape="square"] {
+  width: min(100%, 500px);
+}
+.reel-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.reel-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  padding-bottom: 1.5rem;
+}
+.reel-bar {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background: rgba(245, 241, 232, 0.16);
+  overflow: hidden;
+}
+.reel-bar > span {
+  position: absolute;
+  inset: 0;
+  background: var(--color-glow);
+  transform-origin: left center;
+  will-change: transform;
+}
+.reel-stops {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 0.85rem;
+  color: rgba(245, 241, 232, 0.72);
+}
+.reel-stops > * {
+  white-space: nowrap;
+}
+
+/* the paper sheet that closes the reel */
+.reel-handoff {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 -50px 100px rgba(0, 0, 0, 0.45);
+  will-change: transform;
+}
+.reel-handoff-inner {
+  width: 100%;
+  padding-top: 4.75rem;
+  padding-bottom: 1.25rem;
+}
+
+@media (max-width: 899px) {
+  .reel-act-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1.1rem;
+    padding-top: 4.9rem;
+    padding-bottom: 4.6rem;
+  }
+  .reel-visual {
+    min-height: 0;
+  }
+  .reel-persp {
+    perspective: none;
+    height: 100%;
+  }
+  .reel-frame {
+    width: min(100%, 430px);
+  }
+  .reel-frame[data-shape="square"] {
+    width: min(72%, 280px);
+  }
+  .reel-stops {
+    gap: 0.65rem;
+    margin-top: 0.7rem;
+  }
+  .reel-stops .label {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+  .reel-bottom {
+    padding-bottom: 1.1rem;
+  }
+  .reel-handoff-inner {
+    padding-top: 4.5rem;
+    padding-bottom: 1rem;
+  }
+}
+
+/* ---------- misc ---------- */
 
 /* details accordion */
 details summary::-webkit-details-marker {
@@ -194,7 +369,7 @@ details summary::-webkit-details-marker {
   border-radius: 0;
 }
 .field::placeholder {
-  color: rgba(245, 241, 232, 0.32);
+  color: rgba(245, 241, 232, 0.42);
 }
 .field:focus {
   border-bottom-color: var(--color-paper);

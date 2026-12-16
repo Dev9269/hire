@@ -1,4 +1,3 @@
-import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
 
 const steps = [
@@ -26,20 +25,21 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" className="scroll-mt-24 border-t border-line py-24 md:py-32">
+    <section
+      id="process"
+      className="scroll-mt-24 border-t border-line py-24 md:py-32"
+    >
       <div className="wrap">
-        <Reveal>
-          <SectionHead
-            no="04"
-            label="Process"
-            title={
-              <>
-                Simple, <em className="text-accent">boring</em> process.
-              </>
-            }
-            note="No account managers, no surprise invoices. You always know what's happening and what it costs."
-          />
-        </Reveal>
+        <SectionHead
+          no="04"
+          label="Process"
+          title={
+            <>
+              Simple, <em className="text-accent">boring</em> process.
+            </>
+          }
+          note="No account managers, no surprise invoices. You always know what's happening and what it costs."
+        />
 
         <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           {steps.map((s, i) => (

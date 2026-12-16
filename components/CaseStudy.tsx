@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import Footer from "./Footer";
-import Reveal from "./Reveal";
 import SiteNav from "./SiteNav";
 import { asset } from "@/lib/site";
 
@@ -92,65 +91,64 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
 
           <div className="wrap mt-20 space-y-20 md:mt-28">
             {data.sections.map((s) => (
-              <Reveal key={s.no}>
-                <section className="grid gap-6 md:grid-cols-[0.32fr_1fr] md:gap-12">
-                  <div>
-                    <div className="label text-accent">{s.no}</div>
-                    <div className="label mt-2 text-muted">{s.label}</div>
+              <section
+                key={s.no}
+                className="grid gap-6 md:grid-cols-[0.32fr_1fr] md:gap-12"
+              >
+                <div>
+                  <div className="label text-accent">{s.no}</div>
+                  <div className="label mt-2 text-muted">{s.label}</div>
+                </div>
+                <div>
+                  <h2 className="font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.05]">
+                    {s.title}
+                  </h2>
+                  <div className="mt-5 space-y-5 text-[17px] leading-relaxed text-muted">
+                    {s.body.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
                   </div>
-                  <div>
-                    <h2 className="font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.05]">
-                      {s.title}
-                    </h2>
-                    <div className="mt-5 space-y-5 text-[17px] leading-relaxed text-muted">
-                      {s.body.map((p) => (
-                        <p key={p}>{p}</p>
+                  {s.bullets ? (
+                    <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+                      {s.bullets.map((b) => (
+                        <li key={b} className="flex gap-3 text-[15px]">
+                          <span className="mt-[10px] h-px w-3 shrink-0 bg-accent" />
+                          <span>{b}</span>
+                        </li>
                       ))}
-                    </div>
-                    {s.bullets ? (
-                      <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-                        {s.bullets.map((b) => (
-                          <li key={b} className="flex gap-3 text-[15px]">
-                            <span className="mt-[10px] h-px w-3 shrink-0 bg-accent" />
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                </section>
-              </Reveal>
+                    </ul>
+                  ) : null}
+                </div>
+              </section>
             ))}
 
             {data.gallery ? (
-              <Reveal>
-                <section>
-                  <div className="mb-6 flex items-center gap-3">
-                    <span className="label text-accent">04</span>
-                    <span className="h-px w-10 bg-line" />
-                    <span className="label text-muted">Screens</span>
-                  </div>
-                  <div className="grid gap-5 md:grid-cols-2">
-                    {data.gallery.map((g) => (
-                      <figure key={g.src}>
-                        <div className="overflow-hidden border border-line">
-                          <img
-                            src={asset(g.src)}
-                            alt={g.alt}
-                            loading="lazy"
-                            className="w-full"
-                          />
-                        </div>
-                        {g.caption ? (
-                          <figcaption className="label mt-3 text-muted">
-                            {g.caption}
-                          </figcaption>
-                        ) : null}
-                      </figure>
-                    ))}
-                  </div>
-                </section>
-              </Reveal>
+              <section>
+                <div className="mb-6 flex items-center gap-3">
+                  <span className="label text-accent">04</span>
+                  <span className="h-px w-10 bg-line" />
+                  <span className="label text-muted">Screens</span>
+                </div>
+                <div className="grid gap-5 md:grid-cols-2">
+                  {data.gallery.map((g) => (
+                    <figure key={g.src}>
+                      <div className="overflow-hidden border border-line">
+                        <img
+                          src={asset(g.src)}
+                          alt={g.alt}
+                          loading="lazy"
+                          className="w-full"
+                        />
+                      </div>
+                      {g.caption ? (
+                        <figcaption className="label mt-3 text-muted">
+                          {g.caption}
+                        </figcaption>
+                      ) : null}
+                    </figure>
+                  ))}
+                </div>
+              </section>
             ) : null}
 
             <div className="flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-line pt-8">
@@ -172,7 +170,9 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
             <div className="border-t border-line pt-14">
               <div className="flex flex-col gap-6 border-line bg-paper-2/60 p-8 md:flex-row md:items-center md:justify-between md:p-12">
                 <div>
-                  <span className="label text-accent">Want something like this?</span>
+                  <span className="label text-accent">
+                    Want something like this?
+                  </span>
                   <p className="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] leading-none">
                     Let&apos;s build yours.
                   </p>
@@ -191,7 +191,10 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
           </div>
 
           <div className="wrap mt-20 md:mt-24">
-            <Link href={data.next.href} className="group block border-t border-ink pt-6">
+            <Link
+              href={data.next.href}
+              className="group block border-t border-ink pt-6"
+            >
               <div className="flex items-center justify-between">
                 <span className="label text-muted">
                   Next — {data.next.no} · {data.next.label}

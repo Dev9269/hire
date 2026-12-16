@@ -3,7 +3,8 @@ import SiteNav from "@/components/SiteNav";
 import Hero from "@/components/Hero";
 import Proof from "@/components/Proof";
 import Services from "@/components/Services";
-import Work from "@/components/Work";
+import WorkReel from "@/components/WorkReel";
+import MoreWork from "@/components/MoreWork";
 import Templates from "@/components/Templates";
 import Process from "@/components/Process";
 import About from "@/components/About";
@@ -64,7 +65,8 @@ export default function Home() {
         <Hero />
         <Proof />
         <Services />
-        <Work />
+        <WorkReel />
+        <MoreWork />
         <Templates />
         <Process />
         <About />

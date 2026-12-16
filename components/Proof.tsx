@@ -11,9 +11,10 @@ export default function Proof() {
   return (
     <section aria-label="Key numbers and tech stack">
       <div className="wrap">
-        <div className="grid grid-cols-2 border-t border-line md:grid-cols-4">
+        <div className="grid grid-cols-2 md:grid-cols-4">
           {stats.map((s, i) => {
-            const left = i % 2 === 1 ? "border-l border-line pl-6 md:pl-8" : "";
+            const left =
+              i % 2 === 1 ? "border-l border-line pl-6 md:pl-8" : "";
             const mdLeft =
               i > 0 && i % 2 === 0 ? "md:border-l md:border-line md:pl-8" : "";
             const top = i > 1 ? "border-t border-line md:border-t-0" : "";
@@ -32,18 +33,18 @@ export default function Proof() {
             );
           })}
         </div>
-      </div>
 
-      <div className="overflow-hidden border-b border-line py-4">
-        <div className="marquee-track flex w-max items-center gap-8">
-          {[...stack, ...stack].map((m, i) => (
-            <span
-              key={`${m}-${i}`}
-              className="label flex items-center gap-8 whitespace-nowrap text-muted"
-            >
-              {m} <span className="text-accent">·</span>
-            </span>
-          ))}
+        <div className="border-y border-line py-5">
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {stack.map((m) => (
+              <li key={m} className="label flex items-center gap-5 text-muted">
+                {m}
+                <span aria-hidden className="text-accent">
+                  ·
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

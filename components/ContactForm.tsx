@@ -60,7 +60,7 @@ export default function ContactForm() {
   if (status === "sent") {
     return (
       <div className="flex h-full flex-col justify-center border-t border-paper/15 pt-10">
-        <span className="label text-accent">Thanks</span>
+        <span className="label text-glow">Thanks</span>
         <p className="mt-4 font-display text-4xl leading-tight text-paper">
           {viaEmail ? "Your email app is ready." : "Message sent."}
         </p>
@@ -84,7 +84,7 @@ export default function ContactForm() {
     <form onSubmit={onSubmit} className="flex flex-col gap-7">
       <div className="grid gap-7 sm:grid-cols-2">
         <label className="block">
-          <span className="label text-paper/50">Your name</span>
+          <span className="label text-paper/60">Your name</span>
           <input
             name="name"
             required
@@ -94,7 +94,7 @@ export default function ContactForm() {
           />
         </label>
         <label className="block">
-          <span className="label text-paper/50">Email</span>
+          <span className="label text-paper/60">Email</span>
           <input
             name="email"
             type="email"
@@ -107,7 +107,7 @@ export default function ContactForm() {
       </div>
 
       <label className="block">
-        <span className="label text-paper/50">What do you need?</span>
+        <span className="label text-paper/60">What do you need?</span>
         <select name="package" className="field mt-1" defaultValue="Landing page">
           {packages.map((p) => (
             <option key={p} value={p}>
@@ -118,7 +118,7 @@ export default function ContactForm() {
       </label>
 
       <label className="block">
-        <span className="label text-paper/50">Tell me about the project</span>
+        <span className="label text-paper/60">Tell me about the project</span>
         <textarea
           name="message"
           required
@@ -137,7 +137,7 @@ export default function ContactForm() {
         <span className="transition-transform group-hover:translate-x-1">→</span>
       </button>
 
-      <p className="text-xs leading-relaxed text-paper/40">
+      <p className="text-xs leading-relaxed text-paper/60">
         {site.formspreeId
           ? "No spam, no newsletter — your details go straight to my inbox."
           : "This opens your email app with the message pre-filled — just hit send."}

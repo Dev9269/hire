@@ -1,62 +1,60 @@
 /* eslint-disable @next/next/no-img-element */
-import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
 import { asset, site, stack } from "@/lib/site";
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-24 border-t border-line py-24 md:py-32">
+    <section
+      id="about"
+      className="scroll-mt-24 border-t border-line py-24 md:py-32"
+    >
       <div className="wrap grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
         <div>
-          <Reveal>
-            <SectionHead
-              no="05"
-              label="About"
-              title={
-                <>
-                  Hi, I&apos;m <em className="text-accent">Jainam.</em>
-                </>
-              }
-            />
-          </Reveal>
+          <SectionHead
+            no="05"
+            label="About"
+            title={
+              <>
+                Hi, I&apos;m <em className="text-accent">Jainam.</em>
+              </>
+            }
+          />
 
-          <Reveal delay={0.06}>
-            <div className="mt-8 max-w-[58ch] space-y-5 text-[17px] leading-relaxed text-muted">
-              <p>
-                I&apos;m a developer from Vadodara, India. I build Android apps
-                and websites end to end — design, code, deployment — and I keep
-                the stack boring so they stay fast and easy to maintain.
-              </p>
-              <p>
-                My open-source work includes <strong className="font-medium text-ink">Duskwave</strong>,
-                a music player that runs on Android, Windows, Linux and macOS
-                from one Kotlin codebase, and{" "}
-                <strong className="font-medium text-ink">darkforce</strong>, a
-                threat-intelligence platform for OSINT research. On the client
-                side, I&apos;ve built websites for a contracting company in
-                Saudi Arabia and businesses closer to home.
-              </p>
-              <p>
-                Freelancing is how I want to work: small, direct, no agency
-                overhead. You get me from the first message to the day it
-                ships.
-              </p>
-            </div>
+          <div className="mt-8 max-w-[58ch] space-y-5 text-[17px] leading-relaxed text-muted">
+            <p>
+              I&apos;m a developer from Vadodara, India. I build Android apps
+              and websites end to end — design, code, deployment — and I keep
+              the stack boring so they stay fast and easy to maintain.
+            </p>
+            <p>
+              My open-source work includes{" "}
+              <strong className="font-medium text-ink">Duskwave</strong>, a
+              music player that runs on Android, Windows, Linux and macOS from
+              one Kotlin codebase, and{" "}
+              <strong className="font-medium text-ink">darkforce</strong>, a
+              threat-intelligence platform for OSINT research. On the client
+              side, I&apos;ve built websites for a contracting company in Saudi
+              Arabia and businesses closer to home.
+            </p>
+            <p>
+              Freelancing is how I want to work: small, direct, no agency
+              overhead. You get me from the first message to the day it ships.
+            </p>
+          </div>
 
-            <div className="mt-9 flex flex-wrap gap-2">
-              {stack.map((s) => (
-                <span
-                  key={s}
-                  className="rounded-full border border-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-muted"
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
-          </Reveal>
+          <div className="mt-9 flex flex-wrap gap-2">
+            {stack.map((s) => (
+              <span
+                key={s}
+                className="label rounded-full border border-line px-3 py-1.5 text-muted"
+              >
+                {s}
+              </span>
+            ))}
+          </div>
         </div>
 
-        <Reveal delay={0.12} className="flex flex-col">
+        <div className="flex flex-col">
           <figure>
             <div className="overflow-hidden border border-line">
               <img
@@ -110,7 +108,7 @@ export default function About() {
               </dd>
             </div>
           </dl>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

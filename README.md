@@ -8,9 +8,9 @@ Live: https://dev9269.github.io/hire/
 
 - Next.js 15 (App Router, static export) + React 19 + TypeScript
 - Tailwind CSS v4 (design tokens in `app/globals.css`)
-- Three.js via `@react-three/fiber` — hero chrome sculpture (`components/OrbScene.tsx`), loaded on demand with a CSS fallback for reduced-motion / save-data / no-WebGL
-- Framer Motion — reveal + hero parallax (respects `prefers-reduced-motion`)
-- `next/font` — Instrument Serif, Inter, JetBrains Mono (self-hosted at build)
+- GSAP + ScrollTrigger — "The Ship Reel", one pinned dark scene in `components/WorkReel.tsx` that scroll-scrubs real project screens in 3D perspective before a paper handoff sheet slides up with the three packages. The motion chunk (`lib/reel-init.ts`, loaded by `ReelMotion.tsx` when the browser is idle) also owns Lenis smooth scrolling on fine-pointer desktops and in-page anchor handling.
+- No JS / slow chunk / `prefers-reduced-motion` — the reel stays a plain, readable static list with every link and the packages in normal document flow. Mobile gets a lighter 2D slide and no Lenis.
+- `next/font` — Instrument Serif (display) + Inter (body & labels), self-hosted at build
 
 ## Develop
 
@@ -30,9 +30,10 @@ Pushes to `main` deploy `./out` to GitHub Pages via `.github/workflows/deploy.ym
 
 ```
 app/                 routes (home, /work/*, /templates/*, thanks, sitemap, robots)
-components/          sections + Three.js scene + nav/footer
+components/          sections; WorkReel holds the static fallback + cinema markup
 lib/site.ts          contact links, services & prices, add-ons, stack
 lib/works.ts         work entries + template metadata
+lib/reel-init.ts     GSAP ScrollTrigger + Lenis scene init (client-only, lazy)
 public/img/          real screenshots (webp), portrait, OG image
 public/media/        Duskwave screen recording (mp4)
 scripts/             capture/screenshot helpers (Playwright + sharp)
