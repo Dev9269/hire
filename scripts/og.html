@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Instrument Serif";
+        src: local("Georgia");
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        background: #f5f1e8;
+        color: #17140f;
+        font-family: Georgia, "Times New Roman", serif;
+        overflow: hidden;
+        position: relative;
+      }
+      .grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.07;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      .top {
+        position: absolute;
+        top: 52px;
+        left: 64px;
+        right: 64px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: "Courier New", monospace;
+        font-size: 15px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #6c6356;
+      }
+      .dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #2f5d45;
+        margin-right: 10px;
+      }
+      h1 {
+        position: absolute;
+        left: 64px;
+        top: 128px;
+        width: 660px;
+        font-size: 86px;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+        font-weight: 400;
+      }
+      h1 em {
+        color: #c4471b;
+      }
+      .blurb {
+        position: absolute;
+        left: 64px;
+        bottom: 74px;
+        width: 560px;
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 21px;
+        line-height: 1.5;
+        color: #6c6356;
+      }
+      .line {
+        position: absolute;
+        left: 64px;
+        width: 520px;
+        height: 1px;
+        background: #d8d0c1;
+      }
+      .orb {
+        position: absolute;
+        right: 44px;
+        top: 78px;
+        width: 380px;
+        height: 380px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 32% 28%,
+          #fffdf8 0%,
+          #e8e0d2 16%,
+          #b9ae9c 36%,
+          #6f6658 58%,
+          #2c261f 78%,
+          #15120d 100%
+        );
+        box-shadow:
+          inset -22px -28px 70px rgba(0, 0, 0, 0.35),
+          0 50px 90px -30px rgba(23, 20, 15, 0.4);
+      }
+      .orb-dot {
+        position: absolute;
+        right: 168px;
+        top: 436px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #c4471b;
+      }
+      .mono {
+        position: absolute;
+        right: 64px;
+        bottom: 46px;
+        text-align: right;
+        font-family: "Courier New", monospace;
+        font-size: 14px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #6c6356;
+        line-height: 2;
+      }
+      .strip {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 14px;
+        background: #17140f;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grain"></div>
+    <div class="top">
+      <span><span class="dot"></span>Available for new projects</span>
+      <span>Vadodara, India · Working worldwide</span>
+    </div>
+
+    <h1>I build <em>Android apps</em> and websites that actually ship.</h1>
+    <div class="orb"></div>
+    <div class="orb-dot"></div>
+
+    <div class="blurb">
+      Freelance developer — fixed scope, fixed price.<br />
+      Duskwave on four platforms · sites for clients in India &amp; Saudi Arabia.
+    </div>
+    <div class="mono">
+      Jainam Maru<br />
+      Freelance Android &amp; Web<br />
+      <span style="color: #17140f">dev9269.github.io/hire</span>
+    </div>
+    <div class="strip"></div>
+  </body>
+</html>
